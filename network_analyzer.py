@@ -307,7 +307,7 @@ Examples:
         """,
     )
     parser.add_argument("--input", default="traffic.txt", help="Path to offline capture file")
-    parser.add_argument("--mode", default="offline", choices=["offline", "live"], help="Analysis mode")
+    parser.add_argument("--mode", default="offline", choices=["offline", "live", "pcap"], help="Analysis mode: offline (text file), live (interface), pcap (capture file)")
     parser.add_argument("--interface", default="eth0", help="Network interface for live capture")
     parser.add_argument("--duration", type=int, default=0, help="Capture duration in seconds (0 = infinite)")
     parser.add_argument("--threshold-pps", type=int, default=100, help="PPS threshold for volume alerts")
@@ -328,7 +328,55 @@ Examples:
 
     parser_obj = LogParser()
 
-    if args.mode == "offline":
+    if args.mode == "pcap":
+        input_path = Path(args.input)
+        if not input_path.exists():
+            print(f"[ERROR] PCAP file not found: {input_path}")
+            return
+
+        print(f"[*] Reading PCAP file: {input_path}")
+        try:
+            from scapy.all import rdpcap
+            scapy_packets = rdpcap(str(input_path))
+            for scapy_pkt in scapy_packets:
+                try:
+                    if scapy_pkt.haslayer("IP"):
+                        ip = scapy_pkt["IP"]
+                        proto = "TCP" if scapy_pkt.haslayer("TCP") else "UDP" if scapy_pkt.haslayer("UDP") else "OTHER"
+                        flags = ""
+                        sport = None
+                        dport = None
+                        if scapy_pkt.haslayer("TCP"):
+                            tcp = scapy_pkt["TCP"]
+                            sport = tcp.sport
+                            dport = tcp.dport
+                            flags = str(tcp.flags)
+                        elif scapy_pkt.haslayer("UDP"):
+                            udp = scapy_pkt["UDP"]
+                            sport = udp.sport
+                            dport = udp.dport
+
+                        pkt = Packet(
+                            timestamp=datetime.now(),
+                            src_ip=ip.src,
+                            dst_ip=ip.dst,
+                            src_port=sport,
+                            dst_port=dport,
+                            protocol=proto,
+                            length=len(scapy_pkt),
+                            flags=flags,
+                        )
+                        analyzer.ingest(pkt)
+                except Exception:
+                    pass
+            print(f"[*] Parsed {len(scapy_packets)} packets from PCAP")
+        except ImportError:
+            print("[ERROR] scapy is required for PCAP reading. Install with: pip install scapy")
+            return
+
+        report = analyzer.build_report()
+
+    elif args.mode == "offline":
         input_path = Path(args.input)
         if not input_path.exists():
             print(f"[ERROR] Input file not found: {input_path}")

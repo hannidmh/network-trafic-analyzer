@@ -16,11 +16,12 @@
 
 The Network Traffic Analyzer is a single-process Python application that bridges offline network forensics and lightweight real-time monitoring. It ingests packets from either a text-formatted capture file or a live network interface, builds in-memory statistics, and applies heuristic anomaly detection.
 
-Two operational modes are supported:
+Three operational modes are supported:
 
 | Mode | Input Source | Privilege Level | Use Case |
 |------|-------------|-----------------|----------|
 | **Offline** | Text file (`tcpdump` style) | User | Forensic analysis, threshold tuning, training |
+| **PCAP** | Binary `.pcap`/`.pcapng` via `scapy` | User | Wireshark exports, `tcpdump -w` captures, CTFs |
 | **Live** | Raw socket via `scapy` | Root (`sudo`) | Real-time monitoring, incident response |
 
 ---
@@ -62,12 +63,16 @@ Two operational modes are supported:
 Input Source
     │
     ├── Offline: text file line-by-line
+    ├── PCAP: scapy rdpcap() iteration
     └── Live: scapy sniff callback per packet
     │
     ▼
 [ Log Parser / Packet Converter ]
     │
-    ├── Extract timestamp, IP addresses, ports, protocol, flags, length
+    ├── Offline: regex-based text parsing
+    ├── PCAP: scapy layer extraction (IP/TCP/UDP/ICMP)
+    └── Live: scapy layer extraction (IP/TCP/UDP/ICMP)
+    │
     └── Return standardized Packet object
     │
     ▼
@@ -240,13 +245,13 @@ Flows are tracked as dictionary keys but not written to disk. This is appropriat
 
 ### Optional `scapy` Dependency
 
-`scapy` is listed in `requirements.txt` but is not imported at startup unless `--mode live` is selected. The offline mode runs entirely on the standard library. This lazy-loading pattern prevents dependency failures in restricted environments.
+`scapy` is listed in `requirements.txt` but is not imported at startup unless `--mode live` or `--mode pcap` is selected. The offline text mode runs entirely on the standard library. This lazy-loading pattern prevents dependency failures in restricted environments.
 
 ### Regex Over Structured Parser
 
 Regex was chosen because:
 - `tcpdump` text output is stable and well-documented
-- No additional parser library is needed
+- No additional parser library is needed for the text mode
 - The format is line-oriented, making regex efficient and readable
 
-A future binary PCAP reader could use `scapy`'s `rdpcap()` for `.pcap` and `.pcapng` files.
+For binary `.pcap` and `.pcapng` files, the `--mode pcap` path uses `scapy`'s `rdpcap()` and layer extraction, bypassing the regex parser entirely.

@@ -29,8 +29,8 @@ All configuration is flag-based. No positional arguments are required.
 |---|---|
 | **Type** | `str` (filesystem path) |
 | **Default** | `traffic.txt` |
-| **Applies to** | `offline` mode only |
-| **Description** | Path to the text-formatted capture file to analyze. |
+| **Applies to** | `offline` and `pcap` modes |
+| **Description** | Path to the capture file. Text file for `offline` mode; `.pcap`/`.pcapng` for `pcap` mode. |
 
 ---
 
@@ -38,9 +38,9 @@ All configuration is flag-based. No positional arguments are required.
 
 | | |
 |---|---|
-| **Type** | `choice`: `offline` or `live` |
+| **Type** | `choice`: `offline`, `pcap`, or `live` |
 | **Default** | `offline` |
-| **Description** | Selects the analysis mode. `offline` reads a file; `live` captures from a network interface. |
+| **Description** | Selects the analysis mode. `offline` reads a text file; `pcap` reads a binary `.pcap`/`.pcapng`; `live` captures from a network interface. |
 
 ---
 
@@ -138,6 +138,16 @@ python3 network_analyzer.py --input traffic.txt --mode offline --format cli
 
 Use cases: post-incident triage, training, baseline establishment, threshold tuning.
 
+### Mode 3: PCAP Analysis
+
+Reads a binary `.pcap` or `.pcapng` file using `scapy`'s `rdpcap()`, processes every packet, and emits a report.
+
+```bash
+python3 network_analyzer.py --input capture.pcap --mode pcap --format cli
+```
+
+Use cases: incident triage from Wireshark exports, `tcpdump -w` captures, CTF challenges, forensic evidence review.
+
 ### Mode 2: Live Capture
 
 Opens a raw socket on the specified interface, captures packets in real time, and prints/saves a report upon termination.
@@ -162,6 +172,19 @@ python3 network_analyzer.py --input traffic.txt --mode offline --format cli
 ```
 
 Result: 1000 synthetic packets are generated with embedded attack patterns. The analyzer detects and reports port scans and SYN floods.
+
+### Analyze a Wireshark PCAP Export
+
+```bash
+# In Wireshark: File → Export Specified Packets → save as capture.pcap
+python3 network_analyzer.py \
+  --input capture.pcap \
+  --mode pcap \
+  --threshold-ports 15 \
+  --format cli
+```
+
+Result: Reads a binary `.pcap` file exported from Wireshark and applies the same detection heuristics.
 
 ### Aggressive Detection Profile
 
@@ -233,14 +256,14 @@ python3 generate_traffic.py -n 500 -o traffic.txt
 
 Or verify the path to your capture file.
 
-### "scapy is required for live capture"
+### "scapy is required for live capture" or "scapy is required for PCAP reading"
 
 Install the optional dependency:
 ```bash
 pip install scapy
 ```
 
-Or use `offline` mode with a pre-recorded file.
+Or use `offline` mode with a pre-recorded text file.
 
 ### "Permission denied" during live capture
 
@@ -256,4 +279,5 @@ On macOS, you may need to grant permissions to Python in System Preferences → 
 Possible causes:
 - Thresholds are too high for the traffic volume. Lower them for testing.
 - The capture file contains no attack patterns. Use `generate_traffic.py` with `--ratio 0.5` for more aggressive traffic.
-- The parser regex does not match your log format. Verify that your file matches the expected `tcpdump -nn` output style.
+- For `offline` mode: the parser regex does not match your log format. Verify that your file matches the expected `tcpdump -nn` output style.
+- For `pcap` mode: `scapy` may fail to decode certain link-layer types or encapsulated protocols.

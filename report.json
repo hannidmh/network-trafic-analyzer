@@ -1,129 +1,123 @@
 {
   "summary": {
     "total_packets": 500,
-    "total_bytes": 242204,
-    "duration_seconds": 1,
-    "pps": 500.0
+    "total_bytes": 236130,
+    "duration_seconds": 10.71,
+    "pps": 46.69
   },
   "protocols": {
-    "TCP": 390,
-    "UDP": 83,
-    "ICMP": 27
+    "TCP": 395,
+    "ICMP": 26,
+    "UDP": 79
   },
   "top_talkers": [
     {
-      "ip": "192.168.1.12",
-      "packets": 96,
-      "bytes": 56675
-    },
-    {
       "ip": "192.168.1.11",
-      "packets": 89,
-      "bytes": 56698
-    },
-    {
-      "ip": "10.0.0.5",
-      "packets": 87,
-      "bytes": 62195
+      "packets": 93,
+      "bytes": 64471
     },
     {
       "ip": "192.168.1.10",
-      "packets": 84,
-      "bytes": 59329
+      "packets": 88,
+      "bytes": 59107
     },
     {
-      "ip": "203.0.113.45",
-      "packets": 77,
-      "bytes": 3970
+      "ip": "10.0.0.5",
+      "packets": 86,
+      "bytes": 60810
     },
     {
       "ip": "192.168.1.55",
-      "packets": 67,
-      "bytes": 3337
+      "packets": 80,
+      "bytes": 3984
+    },
+    {
+      "ip": "192.168.1.12",
+      "packets": 78,
+      "bytes": 43953
+    },
+    {
+      "ip": "203.0.113.45",
+      "packets": 75,
+      "bytes": 3805
     }
   ],
   "top_ports": [
     {
       "port": 80,
       "protocol": "TCP",
-      "packets": 187
+      "packets": 180
     },
     {
       "port": 443,
       "protocol": "TCP",
-      "packets": 132
+      "packets": 144
     },
     {
       "port": 53,
       "protocol": "UDP",
-      "packets": 83
+      "packets": 79
     },
     {
-      "port": 592,
+      "port": 619,
       "protocol": "TCP",
       "packets": 2
     },
     {
-      "port": 67,
+      "port": 560,
       "protocol": "TCP",
       "packets": 1
     },
     {
-      "port": 987,
+      "port": 476,
       "protocol": "TCP",
       "packets": 1
     },
     {
-      "port": 378,
+      "port": 227,
       "protocol": "TCP",
       "packets": 1
     },
     {
-      "port": 805,
+      "port": 689,
       "protocol": "TCP",
       "packets": 1
     },
     {
-      "port": 53,
+      "port": 829,
       "protocol": "TCP",
       "packets": 1
     },
     {
-      "port": 593,
+      "port": 992,
       "protocol": "TCP",
       "packets": 1
     }
   ],
   "alerts": [
     {
-      "type": "VOLUME_SPIKE",
-      "severity": "MEDIUM",
-      "source": "aggregate",
-      "details": "Global PPS 500.0 exceeds threshold 100"
-    },
-    {
       "type": "PORT_SCAN",
       "severity": "HIGH",
       "source": "192.168.1.55",
-      "details": "Touched 32 unique destination ports"
+      "details": "Touched 34 unique destination ports"
     },
     {
       "type": "PORT_SCAN",
       "severity": "HIGH",
       "source": "203.0.113.45",
-      "details": "Touched 40 unique destination ports"
+      "details": "Touched 38 unique destination ports"
     },
     {
       "type": "SYN_FLOOD",
       "severity": "HIGH",
       "source": "192.168.1.55",
-      "details": "65 SYN vs 0 ACK from this source"
+      "details": "78 SYN vs 0 ACK from this source"
     },
     {
       "type": "SYN_FLOOD",
       "severity": "HIGH",
       "source": "203.0.113.45",
-      "details": "74 SYN vs 0 ACK from this source"
+      "details": "73 SYN vs 0 ACK from this source"
     }
   ]
 }

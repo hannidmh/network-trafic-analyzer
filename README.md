@@ -21,13 +21,14 @@ Real-time and offline packet capture analyzer with protocol breakdown, flow stat
 
 ## Overview
 
-**Network Traffic Analyzer** is a Python-based network forensics and monitoring tool. It reads packet data from either a text-formatted capture file (simulation mode) or a live network interface via `scapy` (live mode), computes flow statistics, and raises alerts on anomalous patterns such as port scans, SYN floods, and unusual protocol distributions.
+**Network Traffic Analyzer** is a Python-based network forensics and monitoring tool. It reads packet data from a text-formatted capture file, a binary `.pcap`/`.pcapng` file, or a live network interface via `scapy`, computes flow statistics, and raises alerts on anomalous patterns such as port scans, SYN floods, and unusual protocol distributions.
 
 ### Key Features
 
 | Feature | Description |
 |---------|-------------|
 | Offline PCAP text analysis | Parses `tcpdump`-style text output without root privileges |
+| Offline binary PCAP analysis | Reads `.pcap`/`.pcapng` files via `scapy` |
 | Live capture (optional) | Interfaces with `scapy` for real-time interface sniffing |
 | Protocol statistics | Breakdown by IP, TCP, UDP, ICMP, and top ports |
 | Flow tracking | Per-conversation byte and packet counts |
@@ -108,6 +109,14 @@ python3 generate_traffic.py -n 500 -o traffic.txt
 python3 network_analyzer.py --input traffic.txt --mode offline --threshold-pps 100
 ```
 
+### Binary PCAP Analysis (Requires Scapy)
+
+Analyze a `.pcap` file exported from Wireshark or captured with `tcpdump -w`:
+
+```bash
+python3 network_analyzer.py --input capture.pcap --mode pcap --format cli
+```
+
 ### Live Capture (Requires Root + Scapy)
 
 ```bash
@@ -123,7 +132,7 @@ For the full command reference, see [`docs/USAGE.md`](docs/USAGE.md).
 | Parameter | Default | Description |
 |-----------|---------|-------------|
 | `--input` | `traffic.txt` | Path to offline capture file |
-| `--mode` | `offline` | `offline` (file) or `live` (interface) |
+| `--mode` | `offline` | `offline` (text file), `pcap` (capture file), or `live` (interface) |
 | `--interface` | `eth0` | Network interface for live capture |
 | `--duration` | `0` | Capture duration in seconds (0 = infinite) |
 | `--threshold-pps` | `100` | Packets-per-second threshold for volume alerts |

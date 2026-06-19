@@ -14,8 +14,8 @@
 
 | Parameter | CLI Flag | Type | Default | Range | Notes |
 |-----------|----------|------|---------|-------|-------|
-| Input file | `--input` | path | `traffic.txt` | any readable file | Offline mode only |
-| Mode | `--mode` | choice | `offline` | `offline`, `live` | Determines input source |
+| Input file | `--input` | path | `traffic.txt` | any readable file | Offline and PCAP modes |
+| Mode | `--mode` | choice | `offline` | `offline`, `pcap`, `live` | Determines input source |
 | Interface | `--interface` | string | `eth0` | any interface name | Live mode only |
 | Duration | `--duration` | integer (s) | `0` | `0 – 86400` | `0` = infinite |
 | PPS threshold | `--threshold-pps` | integer | `100` | `1 – 10000` | Global volume alert |
