@@ -1,0 +1,129 @@
+{
+  "summary": {
+    "total_packets": 500,
+    "total_bytes": 242204,
+    "duration_seconds": 1,
+    "pps": 500.0
+  },
+  "protocols": {
+    "TCP": 390,
+    "UDP": 83,
+    "ICMP": 27
+  },
+  "top_talkers": [
+    {
+      "ip": "192.168.1.12",
+      "packets": 96,
+      "bytes": 56675
+    },
+    {
+      "ip": "192.168.1.11",
+      "packets": 89,
+      "bytes": 56698
+    },
+    {
+      "ip": "10.0.0.5",
+      "packets": 87,
+      "bytes": 62195
+    },
+    {
+      "ip": "192.168.1.10",
+      "packets": 84,
+      "bytes": 59329
+    },
+    {
+      "ip": "203.0.113.45",
+      "packets": 77,
+      "bytes": 3970
+    },
+    {
+      "ip": "192.168.1.55",
+      "packets": 67,
+      "bytes": 3337
+    }
+  ],
+  "top_ports": [
+    {
+      "port": 80,
+      "protocol": "TCP",
+      "packets": 187
+    },
+    {
+      "port": 443,
+      "protocol": "TCP",
+      "packets": 132
+    },
+    {
+      "port": 53,
+      "protocol": "UDP",
+      "packets": 83
+    },
+    {
+      "port": 592,
+      "protocol": "TCP",
+      "packets": 2
+    },
+    {
+      "port": 67,
+      "protocol": "TCP",
+      "packets": 1
+    },
+    {
+      "port": 987,
+      "protocol": "TCP",
+      "packets": 1
+    },
+    {
+      "port": 378,
+      "protocol": "TCP",
+      "packets": 1
+    },
+    {
+      "port": 805,
+      "protocol": "TCP",
+      "packets": 1
+    },
+    {
+      "port": 53,
+      "protocol": "TCP",
+      "packets": 1
+    },
+    {
+      "port": 593,
+      "protocol": "TCP",
+      "packets": 1
+    }
+  ],
+  "alerts": [
+    {
+      "type": "VOLUME_SPIKE",
+      "severity": "MEDIUM",
+      "source": "aggregate",
+      "details": "Global PPS 500.0 exceeds threshold 100"
+    },
+    {
+      "type": "PORT_SCAN",
+      "severity": "HIGH",
+      "source": "192.168.1.55",
+      "details": "Touched 32 unique destination ports"
+    },
+    {
+      "type": "PORT_SCAN",
+      "severity": "HIGH",
+      "source": "203.0.113.45",
+      "details": "Touched 40 unique destination ports"
+    },
+    {
+      "type": "SYN_FLOOD",
+      "severity": "HIGH",
+      "source": "192.168.1.55",
+      "details": "65 SYN vs 0 ACK from this source"
+    },
+    {
+      "type": "SYN_FLOOD",
+      "severity": "HIGH",
+      "source": "203.0.113.45",
+      "details": "74 SYN vs 0 ACK from this source"
+    }
+  ]
+}
