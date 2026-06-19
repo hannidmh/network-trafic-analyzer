@@ -47,25 +47,25 @@ Real-time and offline packet capture analyzer with protocol breakdown, flow stat
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                   Network Traffic Analyzer                    │
+│                   Network Traffic Analyzer                  │
 ├─────────────────────────────────────────────────────────────┤
 │                                                             │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐  │
-│  │ Input Layer  │───▶│ Parser       │───▶│ Analysis     │  │
-│  │ (file/live)  │    │ Engine       │    │ Engine       │  │
-│  └──────────────┘    └──────────────┘    └──────────────┘  │
+│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐   │
+│  │ Input Layer  │───▶│ Parser       │───▶│ Analysis     │   │
+│  │ (file/live)  │    │ Engine       │    │ Engine       │   │
+│  └──────────────┘    └──────────────┘    └──────────────┘   │
 │                             │                    │          │
 │                             ▼                    ▼          │
-│                      ┌──────────────┐    ┌──────────────┐  │
-│                      │ Packet       │    │ Flow         │  │
-│                      │ Registry     │    │ Statistics   │  │
-│                      └──────────────┘    └──────────────┘  │
+│                      ┌──────────────┐    ┌──────────────┐   │
+│                      │ Packet       │    │ Flow         │   │
+│                      │ Registry     │    │ Statistics   │   │
+│                      └──────────────┘    └──────────────┘   │
 │                             │                    │          │
 │                             ▼                    ▼          │
-│                      ┌──────────────┐    ┌──────────────┐  │
-│                      │ Anomaly      │    │ Reporter     │  │
-│                      │ Detection    │    │ (JSON/CLI)   │  │
-│                      └──────────────┘    └──────────────┘  │
+│                      ┌──────────────┐    ┌──────────────┐   │
+│                      │ Anomaly      │    │ Reporter     │   │
+│                      │ Detection    │    │ (JSON/CLI)   │   │
+│                      └──────────────┘    └──────────────┘   │
 │                                                             │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -85,7 +85,7 @@ For detailed data flow, class design, and algorithmic details, see [`docs/ARCHIT
 ### Setup
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/hannidmh/network-trafic-analyzer
 cd network-traffic-analyzer
 ```
 
@@ -217,12 +217,3 @@ network-traffic-analyzer/
 
 ---
 
-## License
-
-MIT License
-
----
-
-## Author
-
-Cybersecurity learning project — SOC-oriented network forensics pipeline.
